@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{# Shared shell for the public pages: page content, sign-up prompt, full footer #}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/marketing.css') }}">
+{% endblock %}
+
+{% block content %}
+{% block page %}{% endblock %}
+{% include "partials/cta.html" %}
+{% endblock %}
+
+{% block footer %}{% include "partials/footer_full.html" %}{% endblock %}

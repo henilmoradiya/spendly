@@ -12,20 +12,34 @@
 </head>
 <body>
 
-    <nav class="navbar">
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <header class="navbar">
         <div class="nav-inner">
             <a href="{{ url_for('landing') }}" class="nav-brand">
-                <span class="brand-icon">◈</span>
+                <span class="brand-icon" aria-hidden="true">◈</span>
                 <span class="brand-name">Spendly</span>
             </a>
-            <div class="nav-links">
-                <a href="{{ url_for('login') }}">Sign in</a>
-                <a href="{{ url_for('register') }}" class="nav-cta">Get started</a>
+            <nav class="nav-menu" id="nav-menu" aria-label="Main">
+                {% for endpoint, label in [
+                    ("features", "Features"), ("how_it_works", "How it works"),
+                    ("preview", "Preview"), ("faq", "FAQ")
+                ] %}
+                <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ label }}</a>
+                {% endfor %}
+                <a href="{{ url_for('login') }}" class="nav-menu-login">Log in</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="{{ url_for('login') }}" class="nav-login">Log in</a>
+                <a href="{{ url_for('register') }}" class="nav-cta">Sign up</a>
+                <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
+                    <span></span><span></span>
+                </button>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <main class="main-content">
+    <main class="main-content" id="main">
         {% block content %}{% endblock %}
     </main>
 

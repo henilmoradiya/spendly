@@ -1,0 +1,91 @@
+{% extends "layouts/marketing.html" %}
+
+{% block title %}Dashboard preview — Spendly{% endblock %}
+
+{% block page %}
+{# Illustrative sample data. The March row must match the stat tiles and the hero card. #}
+{% set months = [
+    ("Oct", 28000, 14200), ("Nov", 28000, 13100), ("Dec", 28000, 16800),
+    ("Jan", 30000, 12900), ("Feb", 30000, 13400), ("Mar", 30000, 12450)
+] %}
+{% set axis_max = 30000 %}
+<section class="section section-warm">
+    <div class="section-inner">
+        <div class="section-head">
+            <h1 class="section-title">Your month at a glance</h1>
+            <p class="section-lead">Totals first, then the trend, then the entries behind them.</p>
+        </div>
+
+        <figure class="dash">
+            <div class="dash-bar">
+                <span class="dash-brand"><span class="brand-icon" aria-hidden="true">◈</span> Overview</span>
+                <span class="dash-period">March</span>
+            </div>
+
+            <dl class="dash-stats">
+                <div><dt>Income</dt><dd>₹30,000</dd></div>
+                <div><dt>Expenses</dt><dd>₹12,450</dd></div>
+                <div><dt>Balance</dt><dd>₹17,550</dd></div>
+                <div>
+                    <dt>Budget used</dt><dd>83%</dd>
+                    <dd class="meter" aria-hidden="true"><span style="width: 83%"></span></dd>
+                </div>
+            </dl>
+
+            <div class="dash-body">
+                <div class="dash-panel">
+                    <div class="dash-panel-head">
+                        <h2>Income and expenses</h2>
+                        <p class="legend" aria-hidden="true">
+                            <span><i class="key key-income"></i>Income</span>
+                            <span><i class="key key-expense"></i>Expenses</span>
+                        </p>
+                    </div>
+                    <div class="chart" aria-hidden="true">
+                        <div class="chart-axis"><span>₹30K</span><span>₹20K</span><span>₹10K</span><span>₹0</span></div>
+                        <div class="chart-plot">
+                            {% for month, income, expense in months %}
+                            <div class="chart-group">
+                                <span class="col col-income" style="height: {{ (income / axis_max * 100)|round(1) }}%"></span>
+                                <span class="col col-expense" style="height: {{ (expense / axis_max * 100)|round(1) }}%"></span>
+                                <span class="chart-label">{{ month }}</span>
+                                <span class="chart-tip">
+                                    <span><i class="key key-income"></i>₹{{ "{:,}".format(income) }}</span>
+                                    <span><i class="key key-expense"></i>₹{{ "{:,}".format(expense) }}</span>
+                                </span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <table class="sr-only">
+                        <caption>Income and expenses by month</caption>
+                        <tr><th scope="col">Month</th><th scope="col">Income</th><th scope="col">Expenses</th></tr>
+                        {% for month, income, expense in months %}
+                        <tr><th scope="row">{{ month }}</th><td>₹{{ "{:,}".format(income) }}</td><td>₹{{ "{:,}".format(expense) }}</td></tr>
+                        {% endfor %}
+                    </table>
+                </div>
+
+                <div class="dash-panel">
+                    <div class="dash-panel-head"><h2>Recent transactions</h2></div>
+                    <ul class="txns">
+                        {% for name, meta, amount in [
+                            ("Groceries", "Food, 28 Mar", "−₹860"),
+                            ("Electricity bill", "Bills, 26 Mar", "−₹1,740"),
+                            ("Pharmacy", "Health, 24 Mar", "−₹420"),
+                            ("Metro card", "Transport, 22 Mar", "−₹500"),
+                            ("Salary", "Income, 1 Mar", "+₹30,000")
+                        ] %}
+                        <li>
+                            <span><strong>{{ name }}</strong><small>{{ meta }}</small></span>
+                            <span class="num">{{ amount }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            <figcaption class="dash-note">Design preview with sample data. The finished dashboard may look different.</figcaption>
+        </figure>
+    </div>
+</section>
+{% endblock %}

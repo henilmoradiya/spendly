@@ -1,0 +1,25 @@
+{% extends "layouts/marketing.html" %}
+
+{% block title %}Common questions — Spendly{% endblock %}
+
+{% block page %}
+{% set faqs = [
+    ("Does it cost anything to sign up?", "No. Creating a Spendly account is free."),
+    ("Do I need to link my bank account?", "No. You enter income and expenses yourself, and Spendly never asks for your bank details."),
+    ("Can I fix a mistake in an entry?", "Spendly is designed so you can edit or delete any expense after you add it."),
+    ("Which currency does Spendly use?", "Indian rupees (₹)."),
+] %}
+<section class="section">
+    <div class="section-inner split">
+        <h1 class="section-title">Common questions</h1>
+        <div class="faqs">
+            {% for question, answer in faqs %}
+            <details class="faq">
+                <summary>{{ question }}</summary>
+                <p>{{ answer }}</p>
+            </details>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

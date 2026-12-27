@@ -22,6 +22,46 @@ def login():
     return render_template("login.html")
 
 
+@app.route("/features")
+def features():
+    return render_template("pages/features.html")
+
+
+@app.route("/how-it-works")
+def how_it_works():
+    return render_template("pages/how_it_works.html")
+
+
+@app.route("/preview")
+def preview():
+    return render_template("pages/preview.html")
+
+
+@app.route("/faq")
+def faq():
+    return render_template("pages/faq.html")
+
+
+@app.route("/about")
+def about():
+    return render_template("pages/about.html")
+
+
+@app.route("/contact")
+def contact():
+    return render_template("pages/contact.html")
+
+
+@app.route("/privacy")
+def privacy():
+    return render_template("pages/privacy.html")
+
+
+@app.route("/terms")
+def terms():
+    return render_template("pages/terms.html")
+
+
 # ------------------------------------------------------------------ #
 # Placeholder routes — students will implement these                  #
 # ------------------------------------------------------------------ #

@@ -1,0 +1,24 @@
+{% set pages = [
+    ("features", "Features", "Six tools for expenses, income, budgets and trends."),
+    ("how_it_works", "How it works", "Go from a new account to a clear month in three steps."),
+    ("preview", "Dashboard preview", "See how totals, charts and transactions fit together."),
+    ("faq", "Common questions", "Cost, bank accounts, currency and fixing mistakes."),
+] %}
+<section class="section section-card">
+    <div class="section-inner">
+        <h2 class="section-title">Take a look around</h2>
+        <ul class="feature-grid explore-grid">
+            {% for endpoint, title, body in pages %}
+            <li>
+                <a class="feature explore-link" href="{{ url_for(endpoint) }}">
+                    <span>
+                        <strong class="feature-title">{{ title }}</strong>
+                        <span class="feature-body">{{ body }}</span>
+                    </span>
+                    <span class="explore-arrow" aria-hidden="true">→</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>

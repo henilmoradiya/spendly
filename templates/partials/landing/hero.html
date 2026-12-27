@@ -1,0 +1,41 @@
+<section class="hero">
+    <div class="hero-copy">
+        <h1 class="hero-title">Know where your <em>money goes</em></h1>
+        <p class="hero-subtitle">
+            Spendly brings your income, expenses and budgets together,
+            so you can see what you spent and what you have left.
+        </p>
+        <div class="hero-actions">
+            <a href="{{ url_for('register') }}" class="btn-primary btn-lg">Create free account</a>
+            <a href="{{ url_for('how_it_works') }}" class="btn-ghost btn-lg">See how it works</a>
+        </div>
+    </div>
+
+    <div class="hero-visual" role="img" aria-label="Illustration of a monthly summary in Spendly: ₹12,450 spent of a ₹15,000 budget, with spending by category and a recent transaction.">
+        <div class="hero-card hero-card-main">
+            <div class="hero-card-top">
+                <span>Spent in March</span>
+                <span>83% of budget</span>
+            </div>
+            <p class="hero-amount">₹12,450</p>
+            <div class="meter"><span style="width: 83%"></span></div>
+            <p class="hero-left">₹2,550 left of ₹15,000</p>
+            <ul class="hero-cats">
+                {% for name, amount, width in [
+                    ("Bills", "4,500", 100), ("Food", "3,200", 71),
+                    ("Health", "2,050", 46), ("Transport", "1,800", 40), ("Other", "900", 20)
+                ] %}
+                <li>
+                    <span>{{ name }}</span>
+                    <span class="hbar"><span style="width: {{ width }}%"></span></span>
+                    <span class="num">₹{{ amount }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="hero-card hero-card-float">
+            <span class="hero-float-text"><strong>Groceries</strong><small>Food, 28 March</small></span>
+            <span class="num">−₹860</span>
+        </div>
+    </div>
+</section>

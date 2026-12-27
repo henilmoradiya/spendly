@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="info-page">
+    <h1 class="auth-title">{{ self.heading() }}</h1>
+    {% block body %}{% endblock %}
+</article>
+{% endblock %}
+
+{% block title %}{% block heading %}{% endblock %} — Spendly{% endblock %}
+
+{% block footer %}{% include "partials/footer_full.html" %}{% endblock %}
