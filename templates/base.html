@@ -29,6 +29,7 @@
         {% block content %}{% endblock %}
     </main>
 
+    {% block footer %}
     <footer class="footer">
         <div class="footer-inner">
             <span class="brand-icon">◈</span>
@@ -36,6 +37,7 @@
             <p class="footer-copy">Track every rupee. Own your finances.</p>
         </div>
     </footer>
+    {% endblock %}
 
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     {% block scripts %}{% endblock %}
